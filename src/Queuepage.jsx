@@ -1,5 +1,6 @@
 
 import "./queue.css";
+import { addNotification } from "./notificationUtils";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -7,7 +8,12 @@ function Queuepage() {
   const user = JSON.parse(
     localStorage.getItem("queuelessCurrentUser") || "null"
   );
-
+  addNotification(
+    user.email,
+    "Queue Joined Successfully",
+    `You have joined the queue at ${hospital}. Your queue number is ${newQueue.queueNumber}.`,
+    "queue"
+  );
   const [hospital, setHospital] = useState("");
   const [department, setDepartment] = useState("");
 

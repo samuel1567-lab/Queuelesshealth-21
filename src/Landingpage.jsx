@@ -12,6 +12,11 @@ const services = [
 ];
 
 function Landingpage() {
+  const savedUser = JSON.parse(
+    localStorage.getItem("queuelessUser") || "null"
+  );
+
+  const destination = savedUser ? "/login" : "/register";
   return (
     <div className="app">
       <header className="navbar">
@@ -30,15 +35,15 @@ function Landingpage() {
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
-<div className="nav-actions">
-  <Link to="/login" className="btn btn-outline">
-    Login
-  </Link>
+        <div className="nav-actions">
+          <Link to="/login" className="btn btn-outline">
+            Login
+          </Link>
 
-  <Link to="/register" className="btn btn-primary">
-    Sign Up
-  </Link>
-</div>
+          <Link to="/register" className="btn btn-primary">
+            Sign Up
+          </Link>
+        </div>
       </header>
 
       <main>
@@ -51,10 +56,25 @@ function Landingpage() {
               updates so you can spend less time waiting and more time getting care.
             </p>
 
+
+
             <div className="hero-actions">
-              <button className="btn btn-primary btn-large">Book an Appointment <span>→</span></button>
-              <button className="btn btn-outline btn-large">Join a Queue</button>
+              <Link
+                to={destination}
+                className="btn btn-primary btn-large"
+              >
+                Book an Appointment <span>→</span>
+              </Link>
+
+              <Link
+                to={destination}
+                className="btn btn-outline btn-large"
+              >
+                Join a Queue
+              </Link>
             </div>
+
+
 
             <div className="trust-row">
               <span>✓ Secure & Reliable</span>
@@ -149,7 +169,9 @@ function Landingpage() {
               <li>A more efficient healthcare system</li>
             </ul>
 
-            <button className="btn btn-primary btn-large">Get Started <span>→</span></button>
+            <Link to={destination} className="btn btn-primary btn-large">
+              Get Started <span>→</span>
+            </Link>
           </div>
         </section>
 
@@ -157,7 +179,9 @@ function Landingpage() {
           <p className="eyebrow">READY TO GET STARTED?</p>
           <h2>Spend Less Time Waiting.<br /><span>Get More Time for Life.</span></h2>
           <p>Join QueueLess and experience a smarter way to access healthcare.</p>
-          <button className="btn btn-light btn-large">Create Your Account →</button>
+          <Link to={destination} className="btn btn-light btn-large">
+            Create Your Account →
+          </Link>
         </section>
       </main>
 

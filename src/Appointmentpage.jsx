@@ -1,4 +1,5 @@
 import "./appointment.css";
+import { addNotification } from "./notificationUtils";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -8,7 +9,12 @@ function Appointmentpage() {
   const user = JSON.parse(
     localStorage.getItem("queuelessCurrentUser") || "null"
   );
-
+  addNotification(
+    user.email,
+    "Appointment Booked",
+    `Your appointment with ${formData.doctor} at ${formData.hospital} has been booked successfully.`,
+    "appointment"
+  );
   const [formData, setFormData] = useState({
     fullName: user?.fullName || "",
     email: user?.email || "",

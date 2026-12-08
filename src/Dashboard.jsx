@@ -12,6 +12,15 @@ function Dashboard() {
     const appointments = JSON.parse(
         localStorage.getItem("queuelessAppointments") || "[]"
     );
+    const queues = JSON.parse(
+        localStorage.getItem("queuelessQueues") || "[]"
+    );
+
+    const activeQueue = queues.find(
+        (queue) =>
+            queue.email === user?.email &&
+            queue.status === "Waiting"
+    );
 
     const handleLogout = () => {
         localStorage.removeItem("queuelessCurrentUser");
@@ -71,8 +80,8 @@ function Dashboard() {
                             <span className="stat-icon">⏳</span>
                             <span className="stat-tag">Virtual Queue</span>
                         </div>
-                        <h2>--</h2>
-                        <p>No active queue</p>
+                        <h2>{activeQueue ? activeQueue.position : "--"}</h2>
+                        <p>{activeQueue ? "You are in the queue" : "No active queue"}</p>
                     </div>
 
                     <div className="stat-card">
@@ -182,7 +191,7 @@ function Dashboard() {
                                 Keep track of your medical information
                                 in one secure place.
                             </p>
-                            <button onClick={handleComingSoon}>
+                            <button onClick={() => navigate("/health-records")}>
                                 View Records <span>→</span>
                             </button>
                         </div>
@@ -194,7 +203,7 @@ function Dashboard() {
                                 Stay informed about appointments and
                                 queue updates.
                             </p>
-                            <button onClick={handleComingSoon}>
+                            <button  onClick={() => navigate("/notifications")}>
                                 View Notifications <span>→</span>
                             </button>
                         </div>
